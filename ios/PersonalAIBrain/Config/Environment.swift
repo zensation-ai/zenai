@@ -7,9 +7,10 @@ enum AppEnvironment {
 
     // MARK: - Production Configuration
 
-    /// Set this to your Railway production URL after deployment
-    /// Format: https://your-app-name.up.railway.app
-    private static let productionURL: String? = "https://ki-ab-production.up.railway.app"
+    /// The Railway backend was shut down on 2026-10-02 and no production backend runs.
+    /// Leave this nil until a new backend exists; real devices then use the Info.plist key
+    /// APIBaseURL, the API_BASE_URL environment variable or the development IP.
+    private static let productionURL: String? = nil
 
     // MARK: - API Configuration
 
@@ -51,8 +52,8 @@ enum AppEnvironment {
         }
         // SECURITY: No hardcoded fallback IP - must be configured via Info.plist
         // This prevents accidental connection to wrong servers in production
-        print("⚠️ Warning: No DevelopmentIP configured in Info.plist - falling back to production URL")
-        return "ki-ab-production.up.railway.app" // Will use HTTPS via production URL check
+        print("⚠️ Warning: No DevelopmentIP configured in Info.plist - falling back to localhost")
+        return "localhost"
     }
 
     /// Check if using production backend
